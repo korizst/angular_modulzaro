@@ -1,0 +1,37 @@
+<h1>Vizsga eredmények feladat</h1>
+<h2>Adatok megjelenítése</h2>
+<div class="form-group">
+    <label for="tanulo_neve">Tanuló neve:</label>
+    <input type="text" name="tanulo_neve" id="tanulo_neve" [(ngModel)]="tanulo_neve" class="form-control">
+    <label for="tanulo_email">Tanuló e-mail címe:</label>
+    <input type="email" name="tanulo_email" id="tanulo_email" [(ngModel)]="tanulo_email" class="form-control">
+    <label for="tanulo_teszt">Teszt vizsgarész eredménye (%):</label>
+    <input type="number" name="tanulo_teszt" id="tanulo_teszt" [(ngModel)]="tanulo_teszt" class="form-control">
+    <label for="tanulo_gyak">Gyakorlati feladatsor vizsgarész eredménye (%):</label>
+    <input type="number" name="tanulo_gyak" id="tanulo_gyak" [(ngModel)]="tanulo_gyak" class="form-control">
+    <label for="vizsga_siker">Vizsga sikeressége:</label>
+    <input type="string" name="vizsga_siker" id="vizsga_siker" [(ngModel)]="vizsga_siker" class="form-control">
+    <button class="btn btn-success w-100 mt-3 mb-3" (click)="Mentes()">Adatok mentése</button>
+</div>
+<h2>Szűrés</h2>
+<input type="text" class="form-control mb-3" id="kereso" placeholder="Keresés...">
+<table class="table table-striped table-success table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>Tanuló neve</th>
+            <th>Tanuló e-mail címe</th>
+            <th>Elméleti "teszt" eredménye(%)</th>
+            <th>Gyakorlati "feladatsor" eredménye(%)</th>
+            <th>Vizsga eredménye</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let tanulo of eredmenyek">
+                <td>{{tanulo.nev}}</td>
+                <td>{{tanulo.email}}</td>
+                <td>{{tanulo.teszt_vizsgaresz}}</td>
+                <td>{{tanulo.gyakorlat_vizsgaresz}}</td>
+                <td>{{tanulo.vizsga_eredmeny}}</td>
+        </tr>
+    </tbody>
+</table>

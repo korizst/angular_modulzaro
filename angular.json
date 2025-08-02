@@ -36,7 +36,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
+            "styles": ["./node_modules/bootstrap/dist/css/bootstrap.css",
               "src/styles.css"
             ],
             "scripts": [],
@@ -107,5 +107,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "a35da9d4-31b6-4d4d-854d-bd8b825e68fc"
   }
 }

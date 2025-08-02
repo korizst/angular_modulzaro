@@ -1,0 +1,18 @@
+<h1>Hőségriadó feladat</h1>
+<div class="form-group">
+    <label for="elso_nap">Első vizsgált nap középhőmérséklete</label>
+    <input type="number" class="form-control" [(ngModel)]="elso_nap" (ngModelChange)="aktualisRiadoSzint()" id="elso_nap">
+    <label for="masodik_nap">Második vizsgált nap középhőmérséklete</label>
+    <input type="number" class="form-control" [(ngModel)]="masodik_nap" (ngModelChange)="aktualisRiadoSzint()"  id="masodik_nap">
+    <label for="harmadik_nap">Harmadik vizsgált nap középhőmérséklete</label>
+    <input type="number" class="form-control" [(ngModel)]="harmadik_nap" (ngModelChange)="aktualisRiadoSzint()"  id="harmadik_nap">
+    <button class="btn btn-primary w-100" (click)="EredmenyMentes()" [disabled]="!formKesz">Adatok mentése</button>
+</div>
+    <p>{{uzenet}}</p>
+    <h2>Korábban mentett hőségriadó statisztikák</h2>
+    <ul>
+        <li *ngFor="let logElem of eredmenyLog"> 
+            {{logElem}}
+        </li>
+    </ul>
+
